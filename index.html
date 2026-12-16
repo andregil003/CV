@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Interactive Terminal CV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,20 +10,22 @@
 <style>
   /* Base Reset & Anti-Overflow */
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  
+
   html, body {
     background-color: #010402;
     color: #00ff41;
     font-family: 'JetBrains Mono', monospace;
     line-height: 1.6;
     width: 100vw;
-    height: 100vh;
-    overflow: hidden; 
+    height: 100dvh;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
   /* Matrix Canvas Background */
-  #matrix-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; opacity: 0.8; }
-  .scanlines { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.15)); background-size: 100% 4px; z-index: 9999; pointer-events: none; opacity: 0.6; }
+  #matrix-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; z-index: -2; opacity: 0.8; }
+  .scanlines { position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.15)); background-size: 100% 4px; z-index: 9999; pointer-events: none; opacity: 0.6; }
 
   /* Efectos Neón */
   @keyframes neon-flicker { 0%, 18%, 22%, 25%, 53%, 57%, 100% { text-shadow: 0 0 2px #00ff41, 0 0 8px #00ff41, 0 0 15px rgba(0, 255, 65, 0.8); opacity: 1; } 20%, 24%, 55% { text-shadow: none; opacity: 0.7; } }
@@ -48,11 +50,11 @@
      ========================================== */
   #lang-screen, #loader {
     position: fixed; inset: 0; background-color: #010402; z-index: 10000;
-    display: flex; justify-content: center; align-items: center; 
+    display: flex; justify-content: center; align-items: center;
     transition: opacity 0.4s ease; padding: 20px;
   }
   #loader { display: none; /* Oculto inicialmente */ }
-  
+
   .boot-container {
     border: 1px solid rgba(0, 255, 65, 0.5); background: rgba(3, 8, 5, 0.95);
     padding: 30px 40px; border-radius: 8px; box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
@@ -65,6 +67,7 @@
     background: rgba(0,0,0,0.6); border: 1px solid #00ff41; color: #00ff41; padding: 12px 20px;
     cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
     transition: all 0.3s; margin-top: 15px; width: 100%; text-shadow: 0 0 5px rgba(0,255,65,0.5);
+    -webkit-user-select: none; user-select: none; touch-action: manipulation;
   }
   .lang-btn:hover { background: #00ff41; color: #010402; box-shadow: 0 0 20px #00ff41; text-shadow: none; transform: translateY(-2px); }
 
@@ -72,10 +75,10 @@
      DESKTOP LAYOUT (ESTRUCTURA BLINDADA)
      ========================================== */
   .terminal-window {
-    width: 90vw; max-width: 950px; height: 85vh; margin: 7.5vh auto; border: 1px solid #00ff41; border-radius: 8px;
+    width: 90vw; max-width: 950px; height: 85dvh; margin: 7.5dvh auto; border: 1px solid #00ff41; border-radius: 8px;
     background-color: rgba(3, 8, 5, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 0 40px rgba(0, 255, 65, 0.3), inset 0 0 30px rgba(0, 255, 65, 0.2);
-    position: relative; display: none; flex-direction: column; 
+    position: relative; display: none; flex-direction: column;
   }
 
   .terminal-window::before {
@@ -93,20 +96,21 @@
   }
 
   /* ZONA DE SCROLL INTERNO PC */
-  .terminal-body { flex: 1 1 auto; padding: 25px; position: relative; z-index: 10; overflow-y: auto; overflow-x: hidden; }
+  .terminal-body { flex: 1 1 auto; padding: 25px; position: relative; z-index: 10; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
   .terminal-body::-webkit-scrollbar { width: 8px; }
   .terminal-body::-webkit-scrollbar-track { background: rgba(1, 4, 2, 0.5); }
   .terminal-body::-webkit-scrollbar-thumb { background: rgba(0, 255, 65, 0.5); border-radius: 4px; }
   .terminal-body::-webkit-scrollbar-thumb:hover { background: #00ff41; }
 
   nav {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid rgba(0, 255, 65, 0.4); padding-bottom: 15px; 
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid rgba(0, 255, 65, 0.4); padding-bottom: 15px;
     position: sticky; top: 0; background: rgba(3, 8, 5, 0.95); z-index: 99; padding-top: 10px; margin-top: -10px;
   }
 
   .nav-btn {
     background: transparent; border: 1px solid #00ff41; color: #00ff41; padding: 8px 16px; cursor: pointer; font-family: 'JetBrains Mono', monospace;
     font-weight: 700; transition: all 0.3s; position: relative; overflow: hidden; text-shadow: 0 0 5px rgba(0,255,65,0.5); background-color: rgba(0,0,0,0.8);
+    -webkit-user-select: none; user-select: none; touch-action: manipulation;
   }
   .nav-btn:hover, .nav-btn.active { background: #00ff41; color: #010402; box-shadow: 0 0 20px #00ff41; transform: translateY(-2px); text-shadow: none; }
 
@@ -116,7 +120,7 @@
   .cmd-prompt { margin-bottom: 25px; font-size: 16px; overflow-wrap: break-word; word-break: break-word; line-height: 1.4; }
   .cmd-prompt span.user, .cmd-prompt span.path { font-weight: bold; }
   .cmd-text { color: #ffffff; text-shadow: 0 0 5px #ffffff; white-space: pre-wrap; word-break: break-all;}
-  
+
   .output-line { opacity: 0; }
 
   .data-block {
@@ -124,7 +128,13 @@
     background: linear-gradient(90deg, rgba(0,255,65,0.1) 0%, transparent 100%); background-size: 200% 100%; background-position: 100% 0; transition: 0.3s;
     background-color: rgba(0,0,0,0.4); border-radius: 0 4px 4px 0;
   }
-  .data-block:hover { border-left-color: #00ff41; background-position: 0 0; box-shadow: -5px 0 15px rgba(0,255,65,0.2); transform: translateX(5px); }
+  @media (hover: hover) and (pointer: fine) {
+    .data-block:hover { border-left-color: #00ff41; background-position: 0 0; box-shadow: -5px 0 15px rgba(0,255,65,0.2); transform: translateX(5px); }
+    .skill-module:hover { border-color: #00ff41; color: #ffffff; transform: scale(1.05); box-shadow: 0 0 15px rgba(0, 255, 65, 0.4); }
+    .skill-module:hover .bracket { color: #ff0055; text-shadow: 0 0 8px #ff0055; }
+    .lang-btn:hover { transform: translateY(-2px); }
+    .nav-btn:hover { transform: translateY(-2px); }
+  }
 
   .data-title { font-size: 18px; font-weight: bold; margin-bottom: 5px; }
   .data-subtitle { font-size: 14px; color: #aaaaaa; margin-bottom: 10px; }
@@ -136,9 +146,10 @@
   .skill-cat { font-size: 16px; margin-bottom: 15px; text-transform: uppercase; font-weight: bold;}
   .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
   .skill-module { font-size: 13.5px; color: #dddddd; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(0, 255, 65, 0.3); padding: 6px 12px; border-radius: 3px; display: flex; align-items: center; transition: 0.3s; }
-  .skill-module:hover { border-color: #00ff41; color: #ffffff; transform: scale(1.05); box-shadow: 0 0 15px rgba(0, 255, 65, 0.4); }
   .bracket { font-weight: bold; margin: 0 6px; }
-  .skill-module:hover .bracket { color: #ff0055; text-shadow: 0 0 8px #ff0055; }
+
+  .award-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .award-links a { font-size: 12.5px; padding: 3px 8px; border: 1px solid #00e5ff; border-radius: 3px; }
 
   /* ==========================================
      MOBILE APP MODE
@@ -146,10 +157,10 @@
   @media (max-width: 768px) {
     .terminal-window { width: 100vw; height: 100dvh; margin: 0; border: none; border-radius: 0; }
     .terminal-header { padding-top: max(10px, env(safe-area-inset-top)); height: auto; min-height: 40px; }
-    .terminal-body { padding: 15px; }
+    .terminal-body { padding: 15px; padding-bottom: calc(15px + env(safe-area-inset-bottom, 0px)); }
 
     nav { top: -15px; padding-top: 15px; margin-left: -15px; margin-right: -15px; padding-left: 15px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-    nav::-webkit-scrollbar { display: none; } 
+    nav::-webkit-scrollbar { display: none; }
 
     .terminal-body { scrollbar-width: none; -ms-overflow-style: none; }
     .terminal-body::-webkit-scrollbar { display: none; width: 0; }
@@ -161,6 +172,7 @@
     .data-title { font-size: 16px; } .data-desc { font-size: 14px; }
     .skill-module { font-size: 12px; padding: 5px 8px; }
     .data-block:hover { transform: none; } .skill-module:hover { transform: none; }
+    input, textarea, select { font-size: 16px; }
   }
 </style>
 </head>
@@ -187,9 +199,9 @@
 <div class="terminal-window" id="main-terminal">
   <div class="terminal-header">
     <span>root@server:~</span>
-    <span id="ui-reboot" style="cursor:pointer;" onclick="location.reload()">[REBOOT]</span>
+    <span id="ui-reboot" style="cursor:pointer; -webkit-user-select:none; user-select:none; touch-action:manipulation;" onclick="location.reload()">[REBOOT]</span>
   </div>
-  
+
   <div class="terminal-body" id="terminal-body">
     <nav id="nav-bar">
       <button class="nav-btn active" data-target="sys-profile" id="nav-profile">./profile.sh</button>
@@ -197,22 +209,24 @@
       <button class="nav-btn" data-target="sys-projects" id="nav-proj">./builds.sh</button>
       <button class="nav-btn" data-target="sys-skills" id="nav-skills">./skills.sh</button>
       <button class="nav-btn" data-target="sys-education" id="nav-edu">./education.sh</button>
+      <button class="nav-btn" data-target="sys-awards" id="nav-awards">./awards.sh</button>
+      <button class="nav-btn" data-target="sys-refs" id="nav-refs">./refs.sh</button>
     </nav>
 
     <div id="sys-profile" class="section active">
       <div class="cmd-prompt"><span class="user neon-pink">root@user</span>:<span class="path neon-cyan" id="path-profile">~/profile</span>$ <span class="cmd-text" data-cmd="cat user_info.txt">cat user_info.txt</span></div>
-      
+
       <div class="output-line" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 5px; margin-bottom: 20px;">
         <h1 class="neon-green" id="ui-name" style="font-size: clamp(26px, 6vw, 48px); margin-bottom: 5px;">...</h1>
         <div id="ui-role" class="neon-cyan" style="font-size: 20px;">...</div>
       </div>
-      
+
       <div class="output-line" style="background: rgba(0,0,0,0.5); padding: 15px; border-left: 4px solid #00ff41; margin-bottom: 25px; box-shadow: 0 0 15px rgba(0,255,65,0.1);">
         <p id="ui-bio" style="color: #eee; font-size: 14.5px;"></p>
       </div>
 
       <div class="output-line cmd-prompt" style="margin-top:20px;"><span class="user neon-pink">root@user</span>:<span class="path neon-cyan" id="path-profile-2">~/profile</span>$ <span class="cmd-text" data-cmd="netstat -a | grep conn">netstat -a | grep conn</span></div>
-      
+
       <div class="output-line" id="ui-contact" style="display: flex; flex-direction: column; gap: 8px; margin-top: 15px; font-size: 13.5px; overflow-wrap: anywhere; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 5px;"></div>
     </div>
 
@@ -237,10 +251,195 @@
       <div id="list-certs" style="margin-top: 30px; padding-bottom: 20px;"></div>
     </div>
 
+    <div id="sys-awards" class="section">
+      <div class="cmd-prompt"><span class="user neon-pink">root@user</span>:<span class="path neon-cyan" id="path-awards">~/awards</span>$ <span class="cmd-text" data-cmd="cat achievements.log">cat achievements.log</span></div>
+      <div id="list-awards"></div>
+    </div>
+
+    <div id="sys-refs" class="section">
+      <div class="cmd-prompt"><span class="user neon-pink">root@user</span>:<span class="path neon-cyan" id="path-refs">~/refs</span>$ <span class="cmd-text" data-cmd="cat contacts.vcf">cat contacts.vcf</span></div>
+      <div id="list-refs"></div>
+    </div>
+
   </div>
 </div>
 
 <script>
+  // --- DATA (embebido: sin dependencia de Google Sheets) ---
+  // Nota: antes aquí había un fetch a script.google.com/.../exec (hoy 404). Datos locales = 100% offline.
+  const CV_DATA = {
+    info: {
+      nombre: "Jorge André Gil Leonardo",
+      titulo: "Electronics Engineering Student · Embedded Systems · Full-Stack Developer",
+      titulo_es: "Estudiante de Ingeniería Electrónica · Sistemas Embebidos · Desarrollo Full-Stack",
+      bio: "Electronics engineering student (6 semesters, Universidad del Istmo) with hands-on experience in hardware, networks and technical maintenance at Kingo, bilingual English/Spanish customer support (Intouch CX, DIACO) and deployed full-stack web work (Nestlé Guatemala, Cloudflare Pages). I combine digital and analog electronics, low-level networking and software with clear communication and a results-driven mindset.",
+      bio_es: "Estudiante de Ingeniería Electrónica (6 semestres, Universidad del Istmo) con experiencia real en hardware, redes y mantenimiento técnico en Kingo, soporte bilingüe inglés/español (Intouch CX, DIACO) y desarrollo web full-stack desplegado (Nestlé, Cloudflare Pages). Combina electrónica digital y analógica, protocolos de red y software con comunicación clara y orientación a resultados.",
+      ubicacion: "Guatemala",
+      email: "andregil003@gmail.com",
+      telefono: "+502 3596-4614",
+      github: "https://github.com/andregil003",
+      linkedin: "https://www.linkedin.com/in/jorge-andre-gil-leonardo-b877482aa",
+      cv: "https://andregil003.github.io/CV/CV_Mixto_Jorge_Andre_Gil.docx",
+      edad: "21 years old", edad_es: "21 años",
+      licencia: "Driver's license type C", licencia_es: "Licencia de conducir tipo C"
+    },
+    experiencia: [
+      {
+        puesto: "Customer Service Representative (Spanish)", puesto_es: "Representante de Servicio al Cliente (español)",
+        empresa: "DIACO", fecha_inicio: "Sep 2026", fecha_fin: "Nov 2026",
+        descripcion: "Handled inbound calls, logged complaints in the institution's system and advised users until each case was resolved. Delivered clear, accurate information while keeping professionalism and user satisfaction.",
+        descripcion_es: "Atención de llamadas entrantes y registro de quejas, con asesoría hasta la resolución de cada caso. Entrega de información clara y precisa, manteniendo profesionalismo y satisfacción del usuario.",
+        tags: "Inbound calls, Complaint management, Case resolution, Spanish support",
+        tags_es: "Llamadas entrantes, Gestión de quejas, Gestión de casos, Soporte en español"
+      },
+      {
+        puesto: "Hardware, Systems & Technical Maintenance Collaborator", puesto_es: "Colaborador de Hardware, Sistemas y Mantenimiento Técnico",
+        empresa: "Kingo", fecha_inicio: "Feb 2026", fecha_fin: "Jul 2026",
+        descripcion: "Repaired and maintained electronic circuits, boards, solar panels and smart-box systems. Installed residential solar panels and performed on-site maintenance. Configured MikroTik antennas, built and tested Ethernet cables, inspected lithium batteries and soldered at component level.",
+        descripcion_es: "Reparación y mantenimiento preventivo y correctivo de circuitos, tarjetas electrónicas, paneles solares y sistemas smart box. Instalación de paneles solares en viviendas y mantenimiento en sitio. Configuración de antenas MikroTik, fabricación y prueba de cables Ethernet, inspección de baterías de litio y soldadura a nivel de componente.",
+        tags: "Hardware repair, Solar panels, MikroTik, Ethernet, Soldering, Lithium batteries",
+        tags_es: "Reparación electrónica, Paneles solares, MikroTik, Cableado Ethernet, Soldadura, Baterías de litio"
+      },
+      {
+        puesto: "Bilingual Customer Service Representative", puesto_es: "Representante de Servicio al Cliente bilingüe",
+        empresa: "Intouch CX — Airbnb", fecha_inicio: "Oct 2024", fecha_fin: "Jan 2025",
+        descripcion: "Bilingual English support for travelers and hosts over calls and messaging. Managed sensitive cases: bookings, refunds, re-accommodation and conflict mediation between guests and hosts.",
+        descripcion_es: "Soporte bilingüe en inglés a viajeros y anfitriones por llamadas y mensajería. Gestión de casos sensibles: reservas, reembolsos, reubicación y mediación de conflictos.",
+        tags: "Bilingual support, B2C, Case management, Conflict resolution, Escalations",
+        tags_es: "Soporte bilingüe, B2C, Gestión de casos, Resolución de conflictos, Escalamientos"
+      },
+      {
+        puesto: "Bilingual Customer Service Representative", puesto_es: "Representante de Servicio al Cliente bilingüe",
+        empresa: "Intouch CX — Ulta Beauty", fecha_inicio: "Oct 2023", fecha_fin: "Dec 2023",
+        descripcion: "Multichannel English support —calls, chat and email— for B2B clients. Managed orders, refunds, lost or damaged packages and purchase guidance.",
+        descripcion_es: "Soporte multicanal en inglés —llamadas, chat y correo— para clientes B2B. Gestión de pedidos, reembolsos, paquetes perdidos o dañados y orientación de compra.",
+        tags: "Bilingual support, B2B, Orders, Refunds, E-commerce",
+        tags_es: "Soporte bilingüe, B2B, Pedidos, Reembolsos, Comercio electrónico"
+      },
+      {
+        puesto: "Web Developer & Technical Tutor", puesto_es: "Desarrollador Web y Tutor Técnico",
+        empresa: "Freelance", fecha_inicio: "2023", fecha_fin: "2026",
+        descripcion: "Designed and deployed websites and AI chatbots for real clients (Node.js, SQL, Cloudflare Pages). Electronics tutoring and professional piano lessons; independent repair of Nintendo Switch consoles and Joy-Con controllers.",
+        descripcion_es: "Diseño y despliegue de sitios web y chatbots con IA para clientes reales (Node.js, SQL, Cloudflare Pages). Tutorías de electrónica y clases profesionales de piano; reparación independiente de consolas Nintendo Switch y Joy-Con.",
+        tags: "Node.js, SQL, Web development, AI chatbots, Tutoring, Hardware repair",
+        tags_es: "Node.js, SQL, Desarrollo web, Chatbots IA, Tutorías, Reparación de hardware"
+      }
+    ],
+    proyectos: [
+      {
+        nombre: "Mobile-arm-cluster",
+        descripcion: "Four-node Android cluster (32 ARM cores, 28 GB RAM total) running Ubuntu in user space via Termux; IEEE-format review article on reusing mobile devices as ARM compute clusters (10 primary studies).",
+        descripcion_es: "Clúster de 4 nodos Android (32 núcleos ARM, 28 GB RAM) con Ubuntu en espacio de usuario vía Termux; artículo de revisión en formato IEEE sobre reutilización de móviles como clústeres ARM (10 estudios primarios).",
+        tecnologias: "Termux, proot-distro, Ubuntu, ARM, MikroTik, WireGuard, Tailscale, SSH", link: "https://github.com/andregil003/mobile-arm-cluster"
+      },
+      {
+        nombre: "SILICA",
+        descripcion: "Open-source semiconductor laboratory with 33 device modules and 63 guided experiments; EDA tools, SPICE simulation and RTL-to-GDSII flow in a single PWA.",
+        descripcion_es: "Laboratorio abierto de semiconductores con 33 módulos de dispositivos y 63 experimentos guiados; herramientas EDA, simulación SPICE y flujo RTL a GDSII en una sola PWA.",
+        tecnologias: "React, FastAPI, Python, PostgreSQL, Docker, SystemVerilog, SPICE, DEVSIM", link: "https://github.com/tono88/OpenSemiLab"
+      },
+      {
+        nombre: "PWA de Bienestar y Reportes — Nestlé Guatemala",
+        descripcion: "Progressive web app for tablets that lets workers log mood surveys and safety incidents (unsafe acts, near misses, SOS alerts), with an HR analytics dashboard.",
+        descripcion_es: "Aplicación web progresiva para tabletas que permite a trabajadores registrar encuestas de estado anímico e incidentes de seguridad (actos inseguros, cuasi accidentes, avisos SOS), con panel analítico para RRHH.",
+        tecnologias: "PWA, JavaScript, SQL, Google Apps Script, Google Sheets, Data visualization", link: ""
+      },
+      {
+        nombre: "Real-time multi-camera face recognition",
+        descripcion: "Google Meet-style web system connecting USB webcams and phone cameras as video sources, registering and recognizing faces live with per-person stats and YOLOv11 retransmission detection. Principal contributor.",
+        descripcion_es: "Sistema web estilo Google Meet que conecta webcams USB y celulares como fuentes de视频, registra y reconoce rostros en vivo con estadísticas por persona y detección de retransmisiones con YOLOv11. Principal contribuidor.",
+        tecnologias: "Python, FastAPI, WebSocket, YuNet, SFace, YOLOv11, Supabase, JavaScript", link: "https://github.com/andregil003/Sistema-de-Rastreo-Multi-vista-en-Tiempo-Real"
+      },
+      {
+        nombre: "Soul Silver",
+        descripcion: "Web catalog for a jewelry business with persistent cart, product detail and WhatsApp pre-filled order in quetzales. Admin panel on Google Sheets; WebP images (≈72% less weight), SEO and Cloudflare Pages deployment.",
+        descripcion_es: "Catálogo web para negocio de joyería con carrito persistente, detalle de producto y pedido prellenado por WhatsApp en quetzales. Panel con Google Sheets, imágenes WebP (≈72 % menos peso), SEO y despliegue en Cloudflare Pages.",
+        tecnologias: "TypeScript, Vite, Google Sheets API, Apps Script, SEO, Cloudflare Pages", link: "https://soul-silver-gt.pages.dev/"
+      },
+      {
+        nombre: "Kōma",
+        descripcion: "Interactive narrated comic/manga reader: detects panels and reading order and presents them with zoom, cinematic panning and voice. 'Cook and serve' architecture — a .koma package plays offline on any device.",
+        descripcion_es: "Lector interactivo y narrado de cómics y manga: detecta viñetas y orden de lectura, con zoom, paneo cinematográfico y voz. Arquitectura «cocinar y servir»: paquete .koma reproducible sin conexión.",
+        tecnologias: "Python, PWA, GSAP, OCR, Text-to-Speech, ONNX Runtime, Pillow", link: "https://github.com/andregil003/Koma"
+      },
+      {
+        nombre: "myFont",
+        descripcion: "Web tool that generates printable PDF templates to turn your own handwriting into an installable font; one-click presets up to 318 characters and 14 combinable character groups. 100% static and bilingual ES/EN.",
+        descripcion_es: "Herramienta web que genera plantillas PDF para convertir tu letra en una fuente instalable; presets de un clic hasta 318 caracteres y 14 grupos combinables. 100 % estática y bilingüe ES/EN.",
+        tecnologias: "JavaScript, HTML, CSS, pdf-lib, i18n, Python, Cloudflare Pages", link: "https://github.com/andregil003/myFont"
+      },
+      {
+        nombre: "PuckSpice",
+        descripcion: "Portable suite turning opencode + LTspice into an agent-driven circuit simulation lab: MCP server in a sandbox, 5 workflow skills, templates verified with real runs and 14 LTspice reference docs.",
+        descripcion_es: "Suite portable que convierte opencode + LTspice en un laboratorio de simulación dirigido por agentes: servidor MCP en sandbox, 5 skills de flujo, plantillas verificadas con corridas reales y 14 documentos de referencia.",
+        tecnologias: "MCP, LTspice, ngspice, SPICE, Python, Automation", link: "https://github.com/andregil003/puckspice"
+      },
+      {
+        nombre: "Customizable HARQ protocol",
+        descripcion: "Custom Stop-and-Wait ARQ/HARQ protocol with low-level flow and error control; custom packet headers, controlled injection on a real laptop–Raspberry Pi P2P link, with Goodput and retransmission-efficiency measurements.",
+        descripcion_es: "Protocolo ARQ/HARQ Stop-and-Wait personalizable con control de flujo y errores a bajo nivel; encabezados propios, inyección controlada en enlace P2P laptop–Raspberry Pi y medición de Goodput y eficiencia de retransmisión.",
+        tecnologias: "Python, Scapy, ARQ/HARQ, P2P networks, Raspberry Pi, Linux", link: "https://github.com/andregil003/protocolo-harq"
+      },
+      {
+        nombre: "Other builds",
+        descripcion: "ascii3DWorld (ASCII FPS with raycasting), Kill Counter Fix and zomboidzzz (Lua mods for Project Zomboid), nxtheme-editor (Nintendo Switch themes in Nuxt 4), Java/Android cost estimator, Expo Unis 2026 educational game and a communityProposal platform.",
+        descripcion_es: "ascii3DWorld (FPS ASCII con raycasting), Kill Counter Fix y zomboidzzz (mods Lua para Project Zomboid), nxtheme-editor (temas Nintendo Switch en Nuxt 4), estimador de costos Java/Android, juego educativo Expo Unis 2026 y plataforma de propuestas comunitarias.",
+        tecnologias: "JavaScript, Lua, Nuxt 4, Java, Android, Playwright", link: "https://github.com/andregil003"
+      }
+    ],
+    skills: [
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "ESP32", skill_es: "ESP32" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "Raspberry Pi" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "Verilog HDL" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "RISC-V RV32I" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "MikroTik" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "WireGuard / Tailscale" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "Scapy" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "ARQ / HARQ protocols", skill_es: "Protocolos ARQ / HARQ" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "PCB soldering & repair", skill_es: "Soldadura y reparación de PCB" },
+      { categoria: "Hardware & Networks", categoria_es: "Hardware y redes", skill: "Solar panels", skill_es: "Paneles solares" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "Python" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "JavaScript / TypeScript" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "Java / C++" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "Node.js / FastAPI" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "Vue / Nuxt" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "SQL (MySQL / PostgreSQL / SQLite)" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "Docker" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "PWA" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "Cloudflare Pages" },
+      { categoria: "Software & Data", categoria_es: "Software y datos", skill: "Google Apps Script" },
+      { categoria: "Support & Tools", categoria_es: "Soporte y herramientas", skill: "English C1", skill_es: "Inglés C1" },
+      { categoria: "Support & Tools", categoria_es: "Soporte y herramientas", skill: "Bilingual multichannel support", skill_es: "Soporte bilingüe multicanal" },
+      { categoria: "Support & Tools", categoria_es: "Soporte y herramientas", skill: "Case & escalation management", skill_es: "Gestión de casos y escalamientos" },
+      { categoria: "Support & Tools", categoria_es: "Soporte y herramientas", skill: "Git / GitHub" },
+      { categoria: "Support & Tools", categoria_es: "Soporte y herramientas", skill: "Jira / Trello" },
+      { categoria: "Support & Tools", categoria_es: "Soporte y herramientas", skill: "Excel" }
+    ],
+    educacion: [
+      { titulo: "Electronics Engineering (6 semesters completed)", titulo_es: "Ingeniería Electrónica (6 semestres completados)", institucion: "Universidad del Istmo, Guatemala", fecha_inicio: "2023", fecha_fin: "2026" },
+      { titulo: "Bachelor in Sciences and Letters", titulo_es: "Bachiller en Ciencias y Letras", institucion: "Liceo Guatemala", fecha_inicio: "2018", fecha_fin: "2022" },
+      { titulo: "Professional Pianist and Musician", titulo_es: "Pianista y Músico Profesional", institucion: "Conservatorio Nacional de Guatemala", fecha_inicio: "2016", fecha_fin: "2021" }
+    ],
+    certificaciones: [
+      { nombre: "Semiconductor Fabrication 101", institucion: "Purdue University, Intel & UT Austin (2026)" },
+      { nombre: "Verilog HDL, Digital Design & RISC-V RV32I", institucion: "Hands-on courses (2026)", institucion_es: "Cursos prácticos (2026)" },
+      { nombre: "PMI: Predictive & Agile Project Management + Generative AI for Project Managers", institucion: "PMI (2026)" },
+      { nombre: "IBM SkillsBuild: Project Management, Agile, Communication & Problem Solving", institucion: "IBM SkillsBuild (2026)" },
+      { nombre: "Cisco Networking Academy & Atlassian: Agile, Jira, Trello. Agile Fundamentals & PRINCE2®", institucion: "Cisco, Atlassian, Agile Academy, Simplilearn (2026)" }
+    ],
+    reconocimientos: [
+      { nombre: "3rd place — AUDA Cyber Hackathon 2026", nombre_es: "3.er lugar — AUDA Cyber Hackathon 2026", detalle: "Cybersecurity prototype developed with a team.", detalle_es: "Prototipo de ciberseguridad desarrollado en equipo.", link: "https://www.linkedin.com/posts/jorge-andr%C3%A9-gil-leonardo-b877482aa_auda-ugcPost-7520360967126409216-g-p1/", link2: "https://github.com/andregil003/AUDA" },
+      { nombre: "HackCREA 2026 — National Civic Tech Hackathon", nombre_es: "HackCREA 2026 — Hackathon Nacional de Tecnología Cívica", detalle: "Three-day civic technology hackathon; developed MUGU.", detalle_es: "Hackathon de tecnología cívica de tres días; desarrollo de MUGU.", link: "https://www.linkedin.com/posts/diego-alejandro-lemus-aldana_hackcrea-civictech-govtech-ugcPost-7505356807104790529-BCsn/", link2: "https://mugu-gt.pages.dev/", link3: "https://github.com/andregil003/mugu" },
+      { nombre: "Game Jam UNIS — LOS JONYS ARENA", detalle: "University game jam; developed the indie game LOS JONYS ARENA.", detalle_es: "Game jam universitaria; desarrollo del videojuego LOS JONYS ARENA.", link: "https://www.linkedin.com/posts/jorge-andr%C3%A9-gil-leonardo-b877482aa_gamejam-unis-indiegamedev-ugcPost-7502845594873282560-AKqf/", link2: "https://github.com/andregil003/LosJonys-Arena" }
+    ],
+    referencias: [
+      { nombre: "Nelson Bernardo Caal Che", cargo: "Electronics Engineer, Kingo", cargo_es: "Ingeniero Electrónico, Kingo", telefono: "+502 3724-3456" },
+      { nombre: "Víctor Vargas", cargo: "Hardware Manager, Kingo", cargo_es: "Gerente de Hardware, Kingo", telefono: "+502 4090-7544" },
+      { nombre: "Estuardo Sandoval", cargo: "Automation & Software Manager", cargo_es: "Gerente de Automatización y Software", telefono: "+502 5235-4064" },
+      { nombre: "Jefferson Jacob Velásquez López", cargo: "Customer Service Representative", cargo_es: "Representante de Servicio al Cliente", telefono: "+502 4960-1606" }
+    ]
+  };
+
   // --- MATRIX CANVAS ANIMATION ---
   const canvas = document.getElementById('matrix-bg'); const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth; canvas.height = window.innerHeight;
@@ -265,16 +464,18 @@
 
   const dict = {
     en: {
-      navPro: "./profile.sh", navExp: "./experience.sh", navProj: "./builds.sh", navSkill: "./skills.sh", navEdu: "./education.sh",
-      pathPro: "~/profile", pathExp: "~/experience", pathProj: "~/builds", pathSkill: "~/skills", pathEdu: "~/education",
-      reboot: "[REBOOT]", loc: "LOC", mail: "MAIL", cvBtn: "[ VIEW FULL CV ]", stack: "> Stack:", deploy: "[ EXECUTE DEPLOYMENT ]",
-      degTitle: ">> Degrees", certTitle: ">> Credentials", boot: ["Establishing secure connection...", "Querying database...", "Decrypting data matrices...", "Initializing UI components..."], ready: "[READY] Launching interface..."
+      navPro: "./profile.sh", navExp: "./experience.sh", navProj: "./builds.sh", navSkill: "./skills.sh", navEdu: "./education.sh", navAwd: "./awards.sh", navRef: "./refs.sh",
+      pathPro: "~/profile", pathExp: "~/experience", pathProj: "~/builds", pathSkill: "~/skills", pathEdu: "~/education", pathAwd: "~/awards", pathRef: "~/refs",
+      reboot: "[REBOOT]", loc: "LOC", mail: "MAIL", tel: "TEL", infoLabel: "INFO", cvBtn: "[ VIEW FULL CV ]", stack: "> Stack:", deploy: "[ VER PROYECTO / DEPLOY ]",
+      degTitle: ">> Degrees", certTitle: ">> Credentials", awdTitle: ">> Awards & Hackathons", refTitle: ">> References",
+      boot: ["Establishing secure connection...", "Loading embedded data...", "Decrypting data matrices...", "Initializing UI components..."], ready: "[READY] Launching interface..."
     },
     es: {
-      navPro: "./perfil.sh", navExp: "./experiencia.sh", navProj: "./proyectos.sh", navSkill: "./habilidades.sh", navEdu: "./educacion.sh",
-      pathPro: "~/perfil", pathExp: "~/experiencia", pathProj: "~/proyectos", pathSkill: "~/habilidades", pathEdu: "~/educacion",
-      reboot: "[REINICIAR]", loc: "UBIC", mail: "CORREO", cvBtn: "[ VISUALIZAR CV ]", stack: "> Tecnologías:", deploy: "[ VER PROYECTO / DEPLOY ]",
-      degTitle: ">> Títulos Académicos", certTitle: ">> Certificaciones", boot: ["Estableciendo conexión segura...", "Consultando base de datos...", "Desencriptando matrices...", "Iniciando componentes de UI..."], ready: "[LISTO] Lanzando interfaz..."
+      navPro: "./perfil.sh", navExp: "./experiencia.sh", navProj: "./proyectos.sh", navSkill: "./habilidades.sh", navEdu: "./educacion.sh", navAwd: "./premios.sh", navRef: "./referencias.sh",
+      pathPro: "~/perfil", pathExp: "~/experiencia", pathProj: "~/proyectos", pathSkill: "~/habilidades", pathEdu: "~/educacion", pathAwd: "~/reconocimientos", pathRef: "~/referencias",
+      reboot: "[REINICIAR]", loc: "UBIC", mail: "CORREO", tel: "TEL", infoLabel: "INFO", cvBtn: "[ VISUALIZAR CV ]", stack: "> Tecnologías:", deploy: "[ VER PROYECTO / DEPLOY ]",
+      degTitle: ">> Títulos Académicos", certTitle: ">> Certificaciones", awdTitle: ">> Reconocimientos y Hackatones", refTitle: ">> Referencias",
+      boot: ["Estableciendo conexión segura...", "Cargando datos embebidos...", "Desencriptando matrices...", "Iniciando componentes de UI..."], ready: "[LISTO] Lanzando interfaz..."
     }
   };
 
@@ -284,7 +485,7 @@
     setTimeout(() => {
       document.getElementById('lang-screen').style.display = 'none';
       document.getElementById('loader').style.display = 'flex';
-      
+
       // Aplicar traducciones estáticas
       const t = dict[lang];
       document.getElementById('nav-profile').textContent = t.navPro;
@@ -292,13 +493,17 @@
       document.getElementById('nav-proj').textContent = t.navProj;
       document.getElementById('nav-skills').textContent = t.navSkill;
       document.getElementById('nav-edu').textContent = t.navEdu;
-      
+      document.getElementById('nav-awards').textContent = t.navAwd;
+      document.getElementById('nav-refs').textContent = t.navRef;
+
       document.getElementById('path-profile').textContent = t.pathPro;
       document.getElementById('path-profile-2').textContent = t.pathPro;
       document.getElementById('path-exp').textContent = t.pathExp;
       document.getElementById('path-proj').textContent = t.pathProj;
       document.getElementById('path-skills').textContent = t.pathSkill;
       document.getElementById('path-edu').textContent = t.pathEdu;
+      document.getElementById('path-awards').textContent = t.pathAwd;
+      document.getElementById('path-refs').textContent = t.pathRef;
       document.getElementById('ui-reboot').textContent = t.reboot;
 
       loadData();
@@ -313,7 +518,7 @@
   };
 
   // --- TERMINAL PRINT EFFECT ---
-  let currentAnimationId = 0; 
+  let currentAnimationId = 0;
   async function runTerminalEffect(sectionId) {
     const section = document.getElementById(sectionId);
     if(!section) return;
@@ -325,17 +530,17 @@
       return;
     }
 
-    const animId = ++currentAnimationId; 
-    section.setAttribute('data-animated', 'true'); 
+    const animId = ++currentAnimationId;
+    section.setAttribute('data-animated', 'true');
 
     const prompts = section.querySelectorAll('.cmd-prompt');
     const outputs = section.querySelectorAll('.output-line');
-    
+
     outputs.forEach(el => { el.style.opacity = '0'; el.classList.remove('flicker-in'); });
     document.querySelectorAll('.cursor').forEach(c => c.remove());
-    
+
     for (let i = 0; i < prompts.length; i++) {
-      if(animId !== currentAnimationId) return; 
+      if(animId !== currentAnimationId) return;
       const prompt = prompts[i];
       const cmdTextSpan = prompt.querySelector('.cmd-text');
       if(cmdTextSpan) {
@@ -344,30 +549,28 @@
         const cursor = document.createElement('span'); cursor.className = 'cursor'; prompt.appendChild(cursor);
 
         for(let c = 0; c < fullCmd.length; c++) {
-          if(animId !== currentAnimationId) return; 
+          if(animId !== currentAnimationId) return;
           cmdTextSpan.innerHTML += fullCmd.charAt(c);
-          await new Promise(r => setTimeout(r, 15 + Math.random() * 20)); 
+          await new Promise(r => setTimeout(r, 15 + Math.random() * 20));
         }
-        await new Promise(r => setTimeout(r, 100)); 
+        await new Promise(r => setTimeout(r, 100));
       }
     }
 
     for (let i = 0; i < outputs.length; i++) {
-      if(animId !== currentAnimationId) return; 
-      outputs[i].classList.add('flicker-in'); outputs[i].style.opacity = '1'; 
-      await new Promise(r => setTimeout(r, 30 + Math.random() * 50)); 
+      if(animId !== currentAnimationId) return;
+      outputs[i].classList.add('flicker-in'); outputs[i].style.opacity = '1';
+      await new Promise(r => setTimeout(r, 30 + Math.random() * 50));
     }
   }
 
-  // --- DATA FETCH ---
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwCklKmjAYFYDabyzu44w6zKuMX_eeJ_-xmHxIZxdg2wveOSCYapzoy_tr2vPc4LBbGug/exec';
   const clean = str => { if(!str) return ''; const div = document.createElement('div'); div.textContent = str; return div.innerHTML; };
   const parseLink = url => { let l = clean(url).trim(); if(l && !l.startsWith('http')) l = 'https://' + l; return l; };
 
-  async function loadData() {
+  // --- DATA LOAD (local, sin fetch) ---
+  function loadData() {
     const bootText = document.getElementById('boot-text');
     const bootLines = dict[currentLang].boot;
-    
     let bootDone = false;
     (async () => {
       for(let i=0; i<bootLines.length; i++) {
@@ -377,62 +580,67 @@
       }
     })();
 
-    try {
-      const response = await fetch(`${API_URL}?lang=${currentLang}`, { redirect: "follow" });
-      if (!response.ok) throw new Error(`HTTP Error Status: ${response.status}`);
-      const data = await response.json();
-      
+    // Simular latencia mínima para que se vea el boot
+    setTimeout(() => {
       bootDone = true;
-      const info = (data.info && data.info.length > 0) ? data.info[0] : {};
-      
-      renderProfile(info);
-      renderExperience(Array.isArray(data.experiencia) ? data.experiencia : []);
-      renderProjects(Array.isArray(data.proyectos) ? data.proyectos : []);
-      renderSkills(Array.isArray(data.skills) ? data.skills : []);
-      renderEducation(Array.isArray(data.educacion) ? data.educacion : [], Array.isArray(data.certificaciones) ? data.certificaciones : []);
+      try {
+        const data = CV_DATA;
+        const info = (data.info && data.info.length > 0) ? data.info[0] : data.info;
 
-      bootText.innerHTML += `<span class='neon-cyan'>${dict[currentLang].ready}</span><br>`;
+        renderProfile(info);
+        renderExperience(Array.isArray(data.experiencia) ? data.experiencia : []);
+        renderProjects(Array.isArray(data.proyectos) ? data.proyectos : []);
+        renderSkills(Array.isArray(data.skills) ? data.skills : []);
+        renderEducation(Array.isArray(data.educacion) ? data.educacion : [], Array.isArray(data.certificaciones) ? data.certificaciones : []);
+        renderAwards(Array.isArray(data.reconocimientos) ? data.reconocimientos : []);
+        renderRefs(Array.isArray(data.referencias) ? data.referencias : []);
 
-      setTimeout(() => {
-        document.getElementById('loader').style.opacity = '0';
+        bootText.innerHTML += `<span class='neon-cyan'>${dict[currentLang].ready}</span><br>`;
+
         setTimeout(() => {
-          document.getElementById('loader').style.display = 'none';
-          document.getElementById('main-terminal').classList.add('loaded'); 
-          runTerminalEffect('sys-profile');
-        }, 400);
-      }, 300);
-      
-    } catch (error) {
-      bootDone = true;
-      bootText.innerHTML += `<br><span class='neon-pink'>[FATAL ERROR] Data fetch failed.</span><br><span style="color:#aaa;">${clean(error.message)}</span>`;
-    }
+          document.getElementById('loader').style.opacity = '0';
+          setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('main-terminal').classList.add('loaded');
+            runTerminalEffect('sys-profile');
+          }, 400);
+        }, 300);
+      } catch (error) {
+        bootDone = true;
+        bootText.innerHTML += `<br><span class='neon-pink'>[FATAL ERROR] Local data failed.</span><br><span style="color:#aaa;">${clean(error.message)}</span>`;
+      }
+    }, 850);
   }
 
   function renderProfile(info) {
     if (!info) return;
     document.getElementById('ui-name').innerHTML = getDato(info, 'nombre') || 'Usuario';
     document.getElementById('ui-role').innerHTML = `> ${getDato(info, 'titulo') || 'Admin'}`;
-    document.getElementById('ui-bio').innerHTML = getDato(info, 'bio'); 
-    
+    document.getElementById('ui-bio').innerHTML = getDato(info, 'bio');
+
     const contactHtml = [];
     if (info.ubicacion) contactHtml.push(`<div><span class="neon-cyan">${dict[currentLang].loc}</span> : ${getDato(info, 'ubicacion')}</div>`);
+    if (info.telefono) contactHtml.push(`<div><span class="neon-cyan">${dict[currentLang].tel}</span> : ${clean(info.telefono)}</div>`);
     if (info.email) contactHtml.push(`<div><span class="neon-cyan">${dict[currentLang].mail}</span>: <a href="mailto:${clean(info.email)}">${clean(info.email)}</a></div>`);
     if (info.github) contactHtml.push(`<div><span class="neon-cyan">GIT</span> : <a href="${parseLink(info.github)}" target="_blank">${clean(info.github)}</a></div>`);
     if (info.linkedin) contactHtml.push(`<div><span class="neon-cyan">LINK</span>: <a href="${parseLink(info.linkedin)}" target="_blank">${clean(info.linkedin)}</a></div>`);
-    
-    // Buscar link del CV inteligentemente en todas las columnas
+    if (info.edad) contactHtml.push(`<div><span class="neon-cyan">${dict[currentLang].infoLabel}</span> : ${getDato(info, 'edad')} · ${getDato(info, 'licencia')}</div>`);
+
+    // Link del CV: priorizar la clave 'cv'; luego urls que terminen en .docx/.pdf
     let cvLink = '';
-    for (let k of Object.keys(info)) {
-      const lowerK = k.toLowerCase().trim();
-      if (lowerK.includes('cv') || lowerK.includes('drive') || lowerK.includes('curriculum') || lowerK.includes('link')) {
-        if (info[k] && info[k].toString().includes('http')) { cvLink = info[k]; break; }
+    if (info.cv && info.cv.toString().includes('http')) {
+      cvLink = info.cv;
+    } else {
+      for (let k of Object.keys(info)) {
+        const v = info[k] && info[k].toString();
+        if (v && /https?:\/\//.test(v) && /\.(docx|pdf)(\?|$)/i.test(v)) { cvLink = info[k]; break; }
       }
     }
-    
+
     if (cvLink) {
       contactHtml.push(`
         <div style="margin-top: 15px; margin-bottom: 5px;">
-          <span class="neon-pink">>></span> 
+          <span class="neon-pink">>></span>
           <a href="${parseLink(cvLink)}" target="_blank" style="font-weight: 800; font-size: 15px; border: 1px solid #00ff41; padding: 6px 12px; border-radius: 4px; display: inline-block; margin-top: 5px; box-shadow: 0 0 10px rgba(0, 255, 65, 0.2); background: rgba(0,255,65,0.1); color: #00ff41;">${dict[currentLang].cvBtn}</a>
         </div>
       `);
@@ -485,11 +693,35 @@
     }
   }
 
+  function renderAwards(awards) {
+    if (!awards.length) return;
+    let html = `<h3 class="neon-cyan output-line" style="margin-bottom: 20px; font-size:18px; background: rgba(0,0,0,0.5); padding: 5px 10px; border-radius: 4px; display: inline-block;">${dict[currentLang].awdTitle}</h3>`;
+    html += awards.map(item => {
+      const links = [];
+      if (item.link) links.push(`<a href="${parseLink(item.link)}" target="_blank">[ LINKEDIN ]</a>`);
+      if (item.link2) links.push(`<a href="${parseLink(item.link2)}" target="_blank">[ DEMO / GITHUB ]</a>`);
+      if (item.link3) links.push(`<a href="${parseLink(item.link3)}" target="_blank">[ GITHUB ]</a>`);
+      return `<div class="data-block output-line">
+        <div class="data-title neon-cyan">${getDato(item, 'nombre')}</div>
+        <div class="data-desc">> ${getDato(item, 'detalle')}</div>
+        <div class="award-links">${links.join('')}</div>
+      </div>`;
+    }).join('');
+    document.getElementById('list-awards').innerHTML = html;
+  }
+
+  function renderRefs(refs) {
+    if (!refs.length) return;
+    let html = `<h3 class="neon-pink output-line" style="margin-bottom: 20px; font-size:18px; background: rgba(0,0,0,0.5); padding: 5px 10px; border-radius: 4px; display: inline-block;">${dict[currentLang].refTitle}</h3>`;
+    html += refs.map(item => `<div class="data-block output-line" style="border-left-color: #ff0055;"><div class="data-title neon-pink">${getDato(item, 'nombre')}</div><div class="data-subtitle">${getDato(item, 'cargo')}</div><div class="data-desc">> ${clean(item.telefono)}</div></div>`).join('');
+    document.getElementById('list-refs').innerHTML = html;
+  }
+
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      
+
       e.target.classList.add('active');
       const targetId = e.target.getAttribute('data-target');
       document.getElementById(targetId).classList.add('active');
