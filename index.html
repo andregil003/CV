@@ -3,22 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Interactive Terminal CV</title>
+<title>andregil003 — Jorge André Gil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0d0a;
-    --panel:#11150f;
-    --panel-2:#0c100b;
-    --ink:#e9e3cc;
-    --ink-dim:#a8a289;
-    --acc:#ffb000;
-    --acc-2:#ffd37a;
-    --acc-soft:rgba(255,176,0,.14);
-    --acc-line:rgba(255,176,0,.45);
-    --hair:rgba(255,176,0,.24);
+    /* Paleta Matrix — decido: neón/fósforo/oscuro + negro profundo, con oliva/grisáceo/carbón de apoyo */
+    --bg:#0d0208;              /* negro profundo */
+    --panel:#003b00;           /* verde oscuro (sombra) */
+    --panel-2:#0d0208;         /* negro profundo */
+    --ink:#00ff41;             /* verde neón */
+    --ink-dim:#8ba67e;         /* verde grisáceo */
+    --acc:#00ff41;             /* verde neón — brillo principal */
+    --acc-2:#008f11;           /* verde fósforo */
+    --moss:#4d6644;            /* verde oliva desaturado */
+    --teal:#003b00;            /* verde oscuro */
+    --carbon:#121712;          /* negro carbón */
+    --acc-soft:rgba(0,255,65,.12);
+    --acc-line:rgba(0,255,65,.45);
+    --hair:rgba(139,166,126,.24);
     --r:6px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -28,7 +32,7 @@
     width:100vw;height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
     caret-color:var(--acc);scrollbar-color:var(--acc-line) var(--bg);color-scheme:dark;
   }
-  #matrix-bg{position:fixed;inset:0;width:100vw;height:100dvh;z-index:-2;opacity:.32}
+  #matrix-bg{position:fixed;inset:0;width:100vw;height:100dvh;z-index:-2;opacity:.85}
   .scanlines{position:fixed;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.16) 3px 4px);z-index:9999;pointer-events:none;opacity:.5}
 
   @keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.72}}
@@ -357,18 +361,19 @@
       { categoria: "Support & Tools", categoria_es: "Soporte y herramientas", skill: "Excel" }
     ],
     educacion: [
-      { titulo: "Electronics Engineering (6 semesters completed)", titulo_es: "Ingeniería Electrónica (6 semestres completados)", institucion: "Universidad del Istmo, Guatemala", fecha_inicio: "2023", fecha_fin: "2026" },
-      { titulo: "Bachelor in Sciences and Letters", titulo_es: "Bachiller en Ciencias y Letras", institucion: "Liceo Guatemala", fecha_inicio: "2018", fecha_fin: "2022" },
-      { titulo: "Professional Pianist and Musician", titulo_es: "Pianista y Músico Profesional", institucion: "Conservatorio Nacional de Guatemala", fecha_inicio: "2016", fecha_fin: "2021" }
+      { titulo: "Electronics Engineering (6 semesters completed)", titulo_es: "Ingeniería Electrónica (6 semestres completados)", institucion: "Universidad del Istmo, Guatemala", fecha_inicio: "2023", fecha_fin: "2026", link: "https://unis.edu.gt/licenciaturas/ingenieria-electronica-y-telecomunicaciones/" },
+      { titulo: "Bachelor in Sciences and Letters", titulo_es: "Bachiller en Ciencias y Letras", institucion: "Liceo Guatemala", fecha_inicio: "2018", fecha_fin: "2022", link: "https://unis.edu.gt/" },
+      { titulo: "Professional Pianist and Musician", titulo_es: "Pianista y Músico Profesional", institucion: "Conservatorio Nacional de Guatemala", fecha_inicio: "2016", fecha_fin: "2021", link: "https://unis.edu.gt/" }
     ],
     certificaciones: [
-      { nombre: "Semiconductor Fabrication 101", institucion: "Purdue University, Intel & UT Austin (2026)" },
-      { nombre: "Verilog HDL, Digital Design & RISC-V RV32I", institucion: "Hands-on courses (2026)", institucion_es: "Cursos prácticos (2026)" },
-      { nombre: "PMI: Predictive & Agile Project Management + Generative AI for Project Managers", institucion: "PMI (2026)" },
-      { nombre: "IBM SkillsBuild: Project Management, Agile, Communication & Problem Solving", institucion: "IBM SkillsBuild (2026)" },
-      { nombre: "Cisco Networking Academy & Atlassian: Agile, Jira, Trello. Agile Fundamentals & PRINCE2®", institucion: "Cisco, Atlassian, Agile Academy, Simplilearn (2026)" }
+      { nombre: "Semiconductor Fabrication 101", institucion: "Purdue University, Intel & UT Austin (2026)", link: "https://www.purdue.edu/" },
+      { nombre: "Verilog HDL, Digital Design & RISC-V RV32I", institucion: "Hands-on courses (2026)", institucion_es: "Cursos prácticos (2026)", link: "https://www.chipverify.com/tutorials/verilog" },
+      { nombre: "PMI: Predictive & Agile Project Management + Generative AI for Project Managers", institucion: "PMI (2026)", link: "https://www.pmi.org/" },
+      { nombre: "IBM SkillsBuild: Project Management, Agile, Communication & Problem Solving", institucion: "IBM SkillsBuild (2026)", link: "https://skillsbuild.org/" },
+      { nombre: "Cisco Networking Academy & Atlassian: Agile, Jira, Trello. Agile Fundamentals & PRINCE2®", institucion: "Cisco, Atlassian, Agile Academy, Simplilearn (2026)", link: "https://www.netacad.com/" }
     ],
     reconocimientos: [
+      { nombre: "1st place — UNIS Techno Challenge 2023", nombre_es: "1.er lugar — UNIS Techno Challenge 2023", detalle: "Diploma from the Faculty of Engineering, Universidad del Istmo, for 1st place in the Techno Challenge and a 50% scholarship to study Systems and Computer Science Engineering at UNIS in 2024. Inga. Ruth Castillo, Director of Studies — May 2023.", detalle_es: "Diploma de la Facultad de Ingeniería de la Universidad del Istmo por el 1.er lugar en el Techno Challenge y acreedor del 50% de beca para estudiar Ingeniería en Sistemas y Ciencias de la Computación en UNIS en 2024. Inga. Ruth Castillo, Directora de Estudios — mayo 2023.", link: "https://unis.edu.gt/", link2: "https://unis.edu.gt/licenciaturas/ingenieria-en-sistemas-y-ciencias-de-la-computacion/", link3: "https://unis.edu.gt/facultad-de-ingenieria/", linkLabels: ["UNIS", "CARRERA", "FACULTAD"] },
       { nombre: "3rd place — AUDA Cyber Hackathon 2026", nombre_es: "3.er lugar — AUDA Cyber Hackathon 2026", detalle: "Cybersecurity prototype developed with a team.", detalle_es: "Prototipo de ciberseguridad desarrollado en equipo.", link: "https://www.linkedin.com/posts/jorge-andr%C3%A9-gil-leonardo-b877482aa_auda-ugcPost-7520360967126409216-g-p1/", link2: "https://github.com/andregil003/AUDA" },
       { nombre: "HackCREA 2026 — National Civic Tech Hackathon", nombre_es: "HackCREA 2026 — Hackathon Nacional de Tecnología Cívica", detalle: "Three-day civic technology hackathon; developed MUGU.", detalle_es: "Hackathon de tecnología cívica de tres días; desarrollo de MUGU.", link: "https://www.linkedin.com/posts/diego-alejandro-lemus-aldana_hackcrea-civictech-govtech-ugcPost-7505356807104790529-BCsn/", link2: "https://mugu-gt.pages.dev/", link3: "https://github.com/andregil003/mugu" },
       { nombre: "Game Jam UNIS — LOS JONYS ARENA", detalle: "University game jam; developed the indie game LOS JONYS ARENA.", detalle_es: "Game jam universitaria; desarrollo del videojuego LOS JONYS ARENA.", link: "https://www.linkedin.com/posts/jorge-andr%C3%A9-gil-leonardo-b877482aa_gamejam-unis-indiegamedev-ugcPost-7502845594873282560-AKqf/", link2: "https://github.com/andregil003/LosJonys-Arena" }
@@ -390,8 +395,8 @@
   function initMatrix() { columns = Math.floor(canvas.width / fontSize); drops = []; for(let x=0; x<columns; x++) drops[x]=1; }
   initMatrix();
   function drawMatrix() {
-    ctx.fillStyle = 'rgba(1, 4, 2, 0.08)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = 'rgba(255,176,0,0.72)'; ctx.font = fontSize + 'px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(13, 2, 8, 0.08)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00ff41'; ctx.font = fontSize + 'px "JetBrains Mono", monospace';
     for(let i = 0; i < drops.length; i++) {
       ctx.fillText(letters[Math.floor(Math.random() * letters.length)], i * fontSize, drops[i] * fontSize);
       if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
@@ -625,25 +630,26 @@
   }
 
   function renderEducation(edu, certs) {
-    let html = `<h3 class="neon-cyan output-line" class="sec-title neon-green">${dict[currentLang].degTitle}</h3>`;
-    if (edu.length > 0) html += edu.map(item => `<div class="data-block output-line"><div class="data-title neon-cyan">${getDato(item, 'titulo')}</div><div class="data-subtitle">${getDato(item, 'institucion')} [ ${getDato(item, 'fecha_inicio')} - ${getDato(item, 'fecha_fin')} ]</div></div>`).join('');
+    let html = `<h3 class="sec-title neon-green output-line">${dict[currentLang].degTitle}</h3>`;
+    if (edu.length > 0) html += edu.map(item => `<div class="data-block output-line"><div class="data-title neon-cyan">${item.link ? `<a href="${parseLink(item.link)}" target="_blank">${getDato(item, 'titulo')}</a>` : getDato(item, 'titulo')}</div><div class="data-subtitle">${item.link ? `<a href="${parseLink(item.link)}" target="_blank">${getDato(item, 'institucion')}</a>` : getDato(item, 'institucion')} [ ${getDato(item, 'fecha_inicio')} - ${getDato(item, 'fecha_fin')} ]</div></div>`).join('');
     document.getElementById('list-education').innerHTML = html;
 
     if (certs.length > 0) {
-      let certsHtml = `<h3 class="neon-pink output-line" class="sec-title neon-green">${dict[currentLang].certTitle}</h3>`;
-      certsHtml += certs.map(item => `<div class="data-block output-line" style="border-left-color: var(--acc); background: linear-gradient(90deg, var(--acc-soft) 0%, transparent 100%);"><div class="data-title neon-pink" style="font-size: 16px;">${getDato(item, 'nombre')}</div><div class="data-desc">${getDato(item, 'institucion')}</div></div>`).join('');
+      let certsHtml = `<h3 class="sec-title neon-green output-line">${dict[currentLang].certTitle}</h3>`;
+      certsHtml += certs.map(item => `<div class="data-block output-line"><div class="data-title neon-pink" style="font-size: 16px;">${item.link ? `<a href="${parseLink(item.link)}" target="_blank">${getDato(item, 'nombre')}</a>` : getDato(item, 'nombre')}</div><div class="data-desc"><a href="${parseLink(item.link)}" target="_blank">${getDato(item, 'institucion')}</a></div></div>`).join('');
       document.getElementById('list-certs').innerHTML = certsHtml;
     }
   }
 
   function renderAwards(awards) {
     if (!awards.length) return;
-    let html = `<h3 class="neon-cyan output-line" class="sec-title neon-green">${dict[currentLang].awdTitle}</h3>`;
+    let html = `<h3 class="sec-title neon-green output-line">${dict[currentLang].awdTitle}</h3>`;
     html += awards.map(item => {
+      const labels = item.linkLabels || [];
       const links = [];
-      if (item.link) links.push(`<a href="${parseLink(item.link)}" target="_blank">[ LINKEDIN ]</a>`);
-      if (item.link2) links.push(`<a href="${parseLink(item.link2)}" target="_blank">[ DEMO / GITHUB ]</a>`);
-      if (item.link3) links.push(`<a href="${parseLink(item.link3)}" target="_blank">[ GITHUB ]</a>`);
+      if (item.link) links.push(`<a href="${parseLink(item.link)}" target="_blank">[ ${labels[0] || 'LINKEDIN'} ]</a>`);
+      if (item.link2) links.push(`<a href="${parseLink(item.link2)}" target="_blank">[ ${labels[1] || 'DEMO / GITHUB'} ]</a>`);
+      if (item.link3) links.push(`<a href="${parseLink(item.link3)}" target="_blank">[ ${labels[2] || 'MAS'} ]</a>`);
       return `<div class="data-block output-line">
         <div class="data-title neon-cyan">${getDato(item, 'nombre')}</div>
         <div class="data-desc">> ${getDato(item, 'detalle')}</div>
@@ -655,8 +661,8 @@
 
   function renderRefs(refs) {
     if (!refs.length) return;
-    let html = `<h3 class="neon-pink output-line" class="sec-title neon-green">${dict[currentLang].refTitle}</h3>`;
-    html += refs.map(item => `<div class="data-block output-line" style="border-left-color: var(--acc);"><div class="data-title neon-pink">${getDato(item, 'nombre')}</div><div class="data-subtitle">${getDato(item, 'cargo')}</div><div class="data-desc">> ${clean(item.telefono)}</div></div>`).join('');
+    let html = `<h3 class="sec-title neon-green output-line">${dict[currentLang].refTitle}</h3>`;
+    html += refs.map(item => `<div class="data-block output-line"><div class="data-title neon-pink">${getDato(item, 'nombre')}</div><div class="data-subtitle">${getDato(item, 'cargo')}</div><div class="data-desc"><a href="tel:+${clean(item.telefono).replace(/[^0-9]/g,'')}">${clean(item.telefono)}</a></div></div>`).join('');
     document.getElementById('list-refs').innerHTML = html;
   }
 
