@@ -32,6 +32,7 @@
     width:100vw;height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
     caret-color:var(--acc);scrollbar-color:var(--acc-line) var(--bg);color-scheme:dark;
   }
+  body{background:transparent}
   #matrix-bg{position:fixed;inset:0;width:100vw;height:100dvh;z-index:-2;opacity:.85}
   .scanlines{position:fixed;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.16) 3px 4px);z-index:9999;pointer-events:none;opacity:.5}
 
@@ -47,7 +48,7 @@
   a:hover,a:focus-visible{background:var(--acc);color:var(--bg);text-shadow:none;box-shadow:0 0 12px var(--acc-soft);outline:none}
   :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-  #lang-screen,#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease;padding:20px}
+  #lang-screen,#loader{position:fixed;inset:0;background:rgba(13,2,8,.6);z-index:10000;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease;padding:20px}
   #loader{display:none}
   .boot-container{border:1px solid var(--acc-line);background:var(--panel);padding:30px 40px;border-radius:var(--r);box-shadow:0 6px 18px rgba(0,0,0,.55);display:flex;flex-direction:column;width:100%;max-width:450px}
   .spinner{font-size:28px;margin-bottom:15px;color:var(--acc);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hair);padding-bottom:10px}
@@ -55,7 +56,7 @@
   .lang-btn{background:var(--panel-2);border:1px solid var(--acc);color:var(--acc-2);padding:12px 20px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:.04em;transition:.25s;margin-top:12px;width:100%;-webkit-user-select:none;user-select:none;touch-action:manipulation}
   @media (hover:hover) and (pointer:fine){.lang-btn:hover{background:var(--acc);color:var(--bg);box-shadow:0 0 22px var(--acc-soft)}}
 
-  .terminal-window{width:90vw;max-width:1000px;height:86dvh;margin:7dvh auto;border:1px solid var(--acc-line);border-radius:var(--r);background:rgba(12,16,11,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 24px rgba(0,0,0,.65);position:relative;display:none;flex-direction:column}
+  .terminal-window{width:90vw;max-width:1000px;height:86dvh;margin:7dvh auto;border:1px solid var(--acc-line);border-radius:var(--r);background:rgba(12,16,11,.78);box-shadow:0 10px 24px rgba(0,0,0,.65);position:relative;display:none;flex-direction:column}
   .terminal-window.loaded{display:flex;animation:winopen .5s ease-out forwards}
   .terminal-header{flex:0 0 42px;background:var(--acc);color:var(--bg);padding:0 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.05em}
   #ui-reboot{cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;border-bottom:1px dashed rgba(0,0,0,.4)}
@@ -121,6 +122,43 @@
     .data-title{font-size:14px}.data-desc{font-size:12.5px}
     .skill-module{font-size:11px;padding:5px 8px}
   }
+  .cv-track{align-items:flex-start}
+  #list-projects .data-block,.skill-module{cursor:pointer}
+  .skill-module.none{opacity:.55}.skill-module.sel{border-color:var(--acc);background:var(--panel)}
+  #skill-map{border:1px solid var(--acc-line);border-radius:var(--r);padding:10px;margin-bottom:16px;font-size:12px;color:var(--ink-dim)}
+  #skill-map svg{width:100%;display:block}#skill-map text{fill:var(--ink);font-size:11px}#skill-map g{cursor:pointer}
+  #skill-map path{fill:none;stroke:var(--acc);stroke-dasharray:6 5;animation:flow .8s linear infinite}@keyframes flow{to{stroke-dashoffset:-11}}
+  dialog{margin:auto;width:min(560px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--acc);border-radius:var(--r);padding:20px}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #term-btn,#term-chips button,dialog button{font:inherit;background:var(--bg);color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:6px 10px;cursor:pointer}
+  #term-btn{display:none;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9000}
+  .terminal-window.loaded~#term-btn{display:block}
+  #term{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(700px,100vw);height:min(360px,60dvh);z-index:9001;background:#050a05;border:1px solid var(--acc);display:flex;flex-direction:column;padding:10px;font-size:12.5px}
+  #term[hidden]{display:none}#term-out{flex:1;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  #term-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;flex:0 0 auto}
+  #term-in{font:inherit;font-size:16px;background:transparent;color:var(--ink);border:0;border-top:1px solid var(--hair);padding:8px 0;outline:0}
+  #tl{border-left:1px solid var(--acc-line);margin-left:6px;padding-left:16px}
+  #tl h3{font-size:18px;color:var(--acc);margin:6px 0 10px}
+  .tl-item{position:relative;margin-bottom:10px}.tl-item::before{content:"";position:absolute;left:-21px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+  #scope{width:100%;max-width:640px;aspect-ratio:10/8;display:block;background:#020802;border:1px solid var(--acc-line);border-radius:var(--r)}
+  .knobs{max-width:640px;display:grid;gap:10px;margin-top:12px;font-size:13px}.knobs input{width:100%;accent-color:#00ff41}
+  .knobs select{font:inherit;background:var(--bg);color:var(--acc);border:1px solid var(--acc);padding:6px}
+  .terminal-window.see-through{background:rgba(12,16,11,.45)}
+  .terminal-body{scrollbar-gutter:stable}
+  .cv-track{display:block;overflow:visible;height:auto!important}
+  .section{display:none}.section.on{display:block}
+  #sys-scope.on{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 18px;align-items:start}
+  #sys-scope .cmd-prompt{grid-column:1/-1}#sys-scope .knobs{margin:0}
+  #game{border:1px solid var(--acc-line);border-radius:var(--r);padding:12px;display:grid;gap:8px}
+  #g-hud{display:flex;justify-content:space-between;font-weight:800}#g-bar{height:10px;border:1px solid var(--acc-line)}#g-fill{height:100%;width:0;background:var(--acc)}
+  #g-go{font:inherit;font-weight:800;background:var(--acc);color:var(--bg);border:0;border-radius:4px;padding:9px;cursor:pointer}
+  @media (max-width:860px){#sys-scope.on{grid-template-columns:1fr;gap:12px}}
+  #g-tabs,#arcade{grid-column:1/-1}#g-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  #g-tabs button,#arcade button{font:inherit;background:var(--bg);color:var(--acc);border:1px solid var(--acc-line);border-radius:4px;padding:7px 12px;cursor:pointer}
+  #g-tabs button.sel{background:var(--acc);color:var(--bg)}
+  #sys-scope.other>#scope,#sys-scope.other>.knobs,#arcade:empty{display:none}
+  #arcade{text-align:center}#arcade svg,#arcade canvas{display:block;width:100%;max-width:460px;margin:10px auto;touch-action:manipulation}
+  #arcade canvas{border:1px solid var(--acc-line);touch-action:none}#arcade g{cursor:pointer}
 </style>
 </head>
 <body>
@@ -157,10 +195,12 @@
       <button class="nav-btn" data-target="sys-education" id="nav-edu">./education.sh</button>
       <button class="nav-btn" data-target="sys-awards" id="nav-awards">./awards.sh</button>
       <button class="nav-btn" data-target="sys-refs" id="nav-refs">./refs.sh</button>
+      <button class="nav-btn" id="nav-tl">./timeline.sh</button>
+      <button class="nav-btn" id="nav-scope">./lab.sh</button>
     </nav>
 
     <div class="cv-track" id="cv-track">
-      <div id="sys-profile" class="section active">
+      <div id="sys-profile" class="section active on">
         <div class="cmd-prompt"><span class="user">root@user</span>:<span class="path" id="path-profile">~/profile</span>$ <span class="cmd-text" data-cmd="cat user_info.txt">cat user_info.txt</span></div>
         <div class="id-grid">
           <div>
@@ -207,10 +247,31 @@
         <div class="cmd-prompt"><span class="user">root@user</span>:<span class="path" id="path-refs">~/refs</span>$ <span class="cmd-text" data-cmd="cat contacts.vcf">cat contacts.vcf</span></div>
         <div id="list-refs" class="grid-2"></div>
       </div>
+
+      <div id="sys-timeline" class="section">
+        <div class="cmd-prompt"><span class="user">root@user</span>:<span class="path">~/timeline</span>$ <span class="cmd-text" data-cmd="sort --by-date">sort --by-date</span></div>
+        <div id="tl"></div>
+      </div>
+
+      <div id="sys-scope" class="section">
+        <div class="cmd-prompt"><span class="user">root@user</span>:<span class="path">~/lab</span>$ <span class="cmd-text" data-cmd="./oscilloscope">./oscilloscope</span></div>
+        <div id="g-tabs"></div><div id="arcade"></div>
+        <canvas id="scope" width="640" height="512" role="img" aria-label="oscilloscope"></canvas>
+        <div class="knobs">
+          <label><span id="k-w">Wave</span> <select id="s-wave"><option value="sin">~ sine</option><option value="sq">⊓ square</option><option value="tri">/\ triangle</option></select></label>
+          <label><span id="k-f">Frequency</span><input id="s-f" type="range" min="100" max="1000" step="50" value="300"></label>
+          <label><span id="k-a">Amplitude</span><input id="s-a" type="range" min="0.5" max="3.5" step="0.5" value="2"></label>
+          <output id="s-read"></output>
+          <div id="game"><div id="g-msg"></div><div id="g-hud"><span id="g-time"></span><span id="g-score"></span></div><div id="g-bar"><div id="g-fill"></div></div><button id="g-go"></button></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
+<dialog id="proj"><div id="proj-body"></div><button onclick="this.parentNode.close()" style="margin-top:14px">[ X ]</button></dialog>
+<button id="term-btn" onclick="toggleTerm()" aria-label="terminal" title="terminal">&gt;_</button>
+<div id="term" hidden><div id="term-out"></div><div id="term-chips"></div><input id="term-in" placeholder="help" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal"></div>
 <script>
   const CV_DATA = {
     info: {
@@ -387,24 +448,84 @@
   };
 
 
-  // --- MATRIX CANVAS ANIMATION ---
+  // --- FONDO: RED DE NODOS (sigue mouse / toque) ---
   const canvas = document.getElementById('matrix-bg'); const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()<>{}[]/\\|'.split('');
-  const fontSize = 14; let columns = Math.floor(canvas.width / fontSize); let drops = [];
-  function initMatrix() { columns = Math.floor(canvas.width / fontSize); drops = []; for(let x=0; x<columns; x++) drops[x]=1; }
-  initMatrix();
-  function drawMatrix() {
-    ctx.fillStyle = 'rgba(13, 2, 8, 0.08)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#00ff41'; ctx.font = fontSize + 'px "JetBrains Mono", monospace';
-    for(let i = 0; i < drops.length; i++) {
-      ctx.fillText(letters[Math.floor(Math.random() * letters.length)], i * fontSize, drops[i] * fontSize);
-      if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-      drops[i]++;
-    }
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, nodes = [], last = 0, mix = 0, lastWave = null;
+  const ptr = { x: 0, y: 0, on: false };
+
+  function resizeNet() {
+    const d = Math.min(window.devicePixelRatio || 1, 2), oldW = W, oldH = H;
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * d; canvas.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    // En teléfono la altura cambia con la barra/teclado: solo reubicar, no reiniciar
+    if (W !== oldW) {
+      nodes = Array.from({ length: Math.min(90, Math.max(35, W * H / 14000 | 0)) }, () => {
+        const u = (Math.random() - .5) * 16, v = (Math.random() - .5) * 16;
+        return { x: Math.random() * W, y: Math.random() * H, u, v };
+      });
+    } else nodes.forEach(n => n.y *= H / oldH);
+    if (still) drawNet(0);
   }
-  setInterval(drawMatrix, 35);
-  window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; initMatrix(); });
+
+  function line(a, b, max, alpha) {
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d >= max) return;
+    ctx.strokeStyle = `rgba(0,255,65,${(1 - d / max) * alpha})`;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  function drawNet(dt) {
+    ctx.clearRect(0, 0, W, H);
+    const wave = window.scopeWave;
+    mix += ((wave ? 1 : 0) - mix) * (still ? 1 : Math.min(1, dt * 3));
+    if (wave) lastWave = wave;
+    const at = x => H / 2 - lastWave.v(x / W) * lastWave.a * H * .11;
+    const goal = window.scopeTarget;
+    if (goal) {
+      ctx.strokeStyle = 'rgba(255,210,90,.45)'; ctx.setLineDash([10, 8]); ctx.beginPath();
+      for (let x = 0; x <= W; x += 3) ctx.lineTo(x, H / 2 - goal.v(x / W) * goal.a * H * .11);
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (lastWave && mix > .02) {
+      ctx.strokeStyle = `rgba(0,255,65,${.45 * mix})`; ctx.lineWidth = 2; ctx.beginPath();
+      for (let x = 0; x <= W; x += 3) ctx.lineTo(x, at(x));
+      ctx.stroke(); ctx.lineWidth = 1;
+    }
+    const pts = nodes.map(a => {
+      a.x += a.u * dt; a.y += a.v * dt;
+      if (ptr.on) {
+        const dx = ptr.x - a.x, dy = ptr.y - a.y, d = Math.hypot(dx, dy);
+        if (d < 220 && d > 50) { a.x += dx / d * 45 * dt; a.y += dy / d * 45 * dt; }
+      }
+      if (a.x < 0 || a.x > W) { a.u *= -1; a.x = Math.max(0, Math.min(W, a.x)); }
+      if (a.y < 0 || a.y > H) { a.v *= -1; a.y = Math.max(0, Math.min(H, a.y)); }
+      // en la pestaña del osciloscopio los nodos se acomodan sobre la señal
+      return { x: a.x, y: lastWave ? a.y + (at(a.x) - a.y) * mix * .9 : a.y };
+    });
+    pts.forEach((a, i) => {
+      if (ptr.on) line(a, ptr, 200, .8);
+      for (let j = i + 1; j < pts.length; j++) line(a, pts[j], 130, .35);
+      ctx.fillStyle = 'rgba(0,255,65,.7)';
+      ctx.beginPath(); ctx.arc(a.x, a.y, 2, 0, 7); ctx.fill();
+    });
+  }
+  if (!still) {
+    const move = (x, y) => { ptr.x = x; ptr.y = y; ptr.on = true; };
+    const off = () => { ptr.on = false; };
+    window.addEventListener('mousemove', e => move(e.clientX, e.clientY), { passive: true });
+    document.documentElement.addEventListener('mouseleave', off);
+    // eventos touch: siguen funcionando mientras se hace scroll
+    ['touchstart', 'touchmove'].forEach(t => window.addEventListener(t, e => move(e.touches[0].clientX, e.touches[0].clientY), { passive: true }));
+    ['touchend', 'touchcancel'].forEach(t => window.addEventListener(t, off, { passive: true }));
+    requestAnimationFrame(function loop(now) {
+      drawNet(Math.min((now - last) / 1000, .05)); last = now;
+      requestAnimationFrame(loop);
+    });
+  }
+  window.addEventListener('resize', resizeNet);
+  resizeNet();
 
   // --- TRADUCTOR Y ESTADO ---
   let currentLang = 'en';
@@ -453,7 +574,13 @@
       document.getElementById('path-refs').textContent = t.pathRef;
       document.getElementById('ui-reboot').textContent = t.reboot;
 
+      const es = lang === 'es';
+      document.getElementById('nav-tl').textContent = es ? './trayectoria.sh' : './timeline.sh';
+      document.getElementById('nav-scope').textContent = './lab.sh';
+      if (es) { [['k-w','Onda'],['k-f','Frecuencia'],['k-a','Amplitud']].forEach(([i,v]) => document.getElementById(i).textContent = v);
+        [...document.getElementById('s-wave').options].forEach((o,n) => o.textContent = ['~ senoidal','⊓ cuadrada','/\\ triangular'][n]); }
       loadData();
+      renderTimeline();
     }, 400);
   }
 
@@ -676,11 +803,12 @@
   function moveThumb(i) {
     if (!thumb || !navBtns[i]) return;
     thumb.style.width = navBtns[i].offsetWidth + 'px';
-    thumb.style.transform = 'translateX(' + navBtns[i].offsetLeft + 'px)';
+    thumb.style.transform = 'translate(' + navBtns[i].offsetLeft + 'px,' + navBtns[i].offsetTop + 'px)';
   }
   function goToSlide(i) {
     currentSlide = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollTo({ left: slides[currentSlide].offsetLeft, behavior: 'smooth' });
+    slides.forEach((el, n) => el.classList.toggle('on', n === currentSlide));
+    navBtns[currentSlide].scrollIntoView({ block: 'nearest', inline: 'nearest' });
     navBtns.forEach((b, n) => b.classList.toggle('active', n === currentSlide));
     moveThumb(currentSlide);
     runTerminalEffect(slides[currentSlide].id);
@@ -700,6 +828,238 @@
     }
   }, { passive: true });
   moveThumb(0);
+
+  // --- ALTURA POR PESTAÑA ---
+  const fit = () => { const h = slides[currentSlide].offsetHeight; if (h) track.style.height = h + 'px'; };
+  const ro = new ResizeObserver(fit); slides.forEach(el => ro.observe(el));
+  track.addEventListener('scroll', fit, { passive: true });
+  navBtns.forEach(b => b.addEventListener('click', () => { fit(); document.getElementById('terminal-body').scrollTop = 0; }));
+
+  // --- FICHA DE PROYECTO ---
+  const dlg = document.getElementById('proj');
+  function openProject(i) {
+    const p = CV_DATA.proyectos[i];
+    document.getElementById('proj-body').innerHTML = `<div class="data-title">${getDato(p,'nombre')}</div><p class="data-desc">${getDato(p,'descripcion')}</p><div class="tech-stack">${getDato(p,'tecnologias').split(', ').map(t => `<span class="tech-badge">${t}</span>`).join('')}</div>${p.link ? `<p style="margin-top:14px"><a href="${parseLink(p.link)}" target="_blank">${dict[currentLang].deploy}</a></p>` : ''}`;
+    dlg.showModal();
+  }
+  document.getElementById('list-projects').addEventListener('click', e => {
+    const card = e.target.closest('.data-block');
+    if (card && !e.target.closest('a')) openProject([...card.parentNode.children].indexOf(card));
+  });
+
+  // --- MAPA DE HABILIDADES ---
+  const ALIAS = { 'Verilog HDL': ['Verilog', 'SystemVerilog'], 'ARQ / HARQ protocols': ['ARQ', 'HARQ'], 'WireGuard / Tailscale': ['WireGuard', 'Tailscale'] };
+  const uses = name => {
+    const keys = ALIAS[name] || name.split(/ \/ | \(|\)/).filter(Boolean);
+    return CV_DATA.proyectos.map((p, i) => [p, i]).filter(([p]) => keys.some(k => new RegExp('(^|\\W)' + k.replace(/[.+]/g, '\\$&') + '($|[^\\w+])', 'i').test(p.tecnologias)));
+  };
+  const skillBox = document.getElementById('list-skills');
+  const map = document.createElement('div'); map.id = 'skill-map'; skillBox.before(map);
+  function showMap(el) {
+    const name = el.children[1].textContent, found = uses(name), h = Math.max(1, found.length) * 34;
+    skillBox.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
+    map.innerHTML = found.length ? `<svg viewBox="0 0 340 ${h}" style="max-width:560px"><text x="0" y="${h/2+4}">${clean(name.split(' (')[0].slice(0,18))}</text>${found.map(([p, i], n) => { const y = n*34+17; return `<g data-i="${i}"><path d="M115 ${h/2}C150 ${h/2} 140 ${y} 172 ${y}"/><circle cx="174" cy="${y}" r="4" fill="#00ff41"/><text x="184" y="${y+4}">${clean(((currentLang === 'es' && p.nombre_es) || p.nombre).slice(0,23))}</text></g>`; }).join('')}</svg>` : (currentLang === 'es' ? 'Sin proyecto publicado con esta habilidad.' : 'No published project uses this skill yet.');
+  }
+  map.addEventListener('click', e => { const g = e.target.closest('g'); if (g) openProject(+g.dataset.i); });
+  skillBox.addEventListener('click', e => { const el = e.target.closest('.skill-module'); if (el) { showMap(el); map.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
+  new MutationObserver(() => {
+    map.textContent = currentLang === 'es' ? 'Toca una habilidad para ver en qué proyectos la usé.' : 'Tap a skill to see which projects use it.';
+    skillBox.querySelectorAll('.skill-module').forEach(el => el.classList.toggle('none', !uses(el.children[1].textContent).length));
+  }).observe(skillBox, { childList: true });
+
+  // --- TERMINAL ---
+  const term = document.getElementById('term'), out = document.getElementById('term-out'), tin = document.getElementById('term-in');
+  const CMDS = ['profile','experience','projects','skills','education','awards','refs','timeline','scope'];
+  const print = t => { out.textContent += t + '\n'; out.scrollTop = out.scrollHeight; };
+  function run(raw) {
+    const [c, arg] = raw.trim().toLowerCase().split(/\s+/), es = currentLang === 'es';
+    if (!c) return;
+    print('$ ' + raw);
+    if (c === 'help') print(CMDS.join(', ') + ', games, snake, open <n>, cv, contact, clear');
+    else if (['games','lab','snake','gates','solder'].includes(c)) { goToSlide(8); setGame({ snake: 'snake', gates: 'gates', solder: 'solder' }[c] || 'gates'); term.hidden = true; }
+    else if (CMDS.includes(c)) {
+      goToSlide(CMDS.indexOf(c)); fit();
+      if (c === 'projects') print(CV_DATA.proyectos.map((p, i) => (i+1) + '. ' + ((es && p.nombre_es) || p.nombre)).join('\n') + '\nopen <n>');
+      else print((es ? 'Abriendo ' : 'Opening ') + c);
+    }
+    else if (c === 'open' && CV_DATA.proyectos[arg-1]) openProject(arg-1);
+    else if (c === 'cv') window.open(CV_DATA.info.cv, '_blank');
+    else if (c === 'contact') print(CV_DATA.info.email + '\n' + CV_DATA.info.linkedin);
+    else if (c === 'clear') out.textContent = '';
+    else if (raw.trim().toLowerCase() === 'sudo hire jorge') print((es ? 'Permiso concedido. Escríbeme: ' : 'Permission granted. Email me: ') + CV_DATA.info.email);
+    else print(es ? 'Comando no encontrado. Prueba help' : 'Command not found. Try help');
+  }
+  function toggleTerm() { term.hidden = !term.hidden; if (!term.hidden && !out.textContent) print('help'.replace('help', currentLang === 'es' ? 'Escribe help o toca un comando. Esc para cerrar.' : 'Type help or tap a command. Esc to close.')); }
+  document.getElementById('term-chips').append(...['help','games','projects','skills','cv','contact','clear','close'].map(c => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => c === 'close' ? toggleTerm() : run(c); return b; }));
+  tin.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { run(tin.value); tin.value = ''; } if (e.key === 'Escape') toggleTerm(); });
+
+  // --- LÍNEA DE TIEMPO ---
+  function renderTimeline() {
+    const M = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+    const when = t => { const y = String(t).match(/20\d\d/); return y ? [+y[0], M.findIndex(m => String(t).toLowerCase().startsWith(m)) + 1] : null; };
+    const items = [
+      ...CV_DATA.experiencia.map(e => [when(e.fecha_inicio), `${getDato(e,'puesto')} @ ${getDato(e,'empresa')}`, `${getDato(e,'fecha_inicio')} - ${getDato(e,'fecha_fin')}`]),
+      ...CV_DATA.educacion.map(e => [when(e.fecha_inicio), getDato(e,'titulo'), `${getDato(e,'institucion')} · ${getDato(e,'fecha_inicio')} - ${getDato(e,'fecha_fin')}`]),
+      ...CV_DATA.reconocimientos.map(a => [when(a.nombre), getDato(a,'nombre'), ''])
+    ].filter(i => i[0]).sort((a, b) => b[0][0] - a[0][0] || b[0][1] - a[0][1]);
+    let year;
+    document.getElementById('tl').innerHTML = items.map(([w, title, sub]) => (w[0] !== year ? `<h3>${year = w[0]}</h3>` : '') + `<div class="data-block tl-item output-line"><div class="data-title">${title}</div><div class="data-subtitle">${sub}</div></div>`).join('');
+  }
+
+  // --- OSCILOSCOPIO (1 ms/div, 1 V/div) ---
+  const sc = document.getElementById('scope'), sx = sc.getContext('2d');
+  const [sw, sf, sa] = ['s-wave','s-f','s-a'].map(i => document.getElementById(i));
+  function drawScope(t) {
+    const f = +sf.value, a = +sa.value, phase = still ? 0 : t / 600;
+    sx.clearRect(0, 0, 640, 512); sx.lineWidth = 1; sx.strokeStyle = 'rgba(0,255,65,.18)'; sx.beginPath();
+    for (let x = 64; x < 640; x += 64) { sx.moveTo(x, 0); sx.lineTo(x, 512); }
+    for (let y = 64; y < 512; y += 64) { sx.moveTo(0, y); sx.lineTo(640, y); }
+    sx.stroke(); sx.lineWidth = 3; sx.strokeStyle = '#00ff41'; sx.beginPath();
+    for (let x = 0; x <= 640; x++) {
+      const q = 2 * Math.PI * f * (x / 64000) - phase, s = Math.sin(q);
+      const v = sw.value === 'sin' ? s : sw.value === 'sq' ? Math.sign(s) : 2 / Math.PI * Math.asin(s);
+      sx.lineTo(x, 256 - v * a * 64);
+    }
+    sx.stroke();
+    document.getElementById('s-read').textContent = `f = ${f} Hz · T = ${(1000 / f).toFixed(2)} ms · Vpp = ${(2 * a).toFixed(1)} V · 1 ms/div · 1 V/div`;
+  }
+  requestAnimationFrame(function tick(t) {
+    const on = slides[currentSlide].id === 'sys-scope' && game === 'sig';
+    if (on) drawScope(t);
+    const f = +sf.value, type = sw.value, ph = still ? 0 : t / 600;
+    window.scopeWave = on ? { a: +sa.value, v: u => { const s = Math.sin(2 * Math.PI * f * .01 * u - ph); return type === 'sin' ? s : type === 'sq' ? Math.sign(s) : 2 / Math.PI * Math.asin(s); } } : null;
+    document.getElementById('main-terminal').classList.toggle('see-through', on);
+    playTick(t, on, ph);
+    requestAnimationFrame(tick);
+  });
+  document.getElementById('sys-scope').addEventListener('keydown', e => e.stopPropagation());
+
+
+  // --- DESLIZAR entre pestañas en teléfono ---
+  let start = null;
+  track.addEventListener('touchstart', e => { start = e.target.closest('input,select,canvas,#arcade') ? null : e.touches[0]; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX, dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) goToSlide(currentSlide + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // --- MINIJUEGO: IGUALA LA SEÑAL (60 s) ---
+  let target = null, score = 0, left = 0, endAt = 0, best = 0;
+  try { best = +localStorage.getItem('scopeBest') || 0; } catch (e) {}
+  const el = id => document.getElementById(id);
+  const shape = (type, q) => { const s = Math.sin(q); return type === 'sin' ? s : type === 'sq' ? Math.sign(s) : 2 / Math.PI * Math.asin(s); };
+  const pick = list => list[Math.random() * list.length | 0];
+  function newTarget() {
+    const harder = score >= 2;
+    target = { type: harder ? pick(['sin','sq','tri']) : sw.value, f: pick([100,200,300,400,500,600,700,800,900,1000].filter(v => v !== +sf.value)), a: pick([1,1.5,2,2.5,3].filter(v => v !== +sa.value)) };
+  }
+  el('g-go').addEventListener('click', () => { score = 0; newTarget(); endAt = performance.now() + 60000; });
+  function playTick(t, on, ph) {
+    const es = currentLang === 'es';
+    if (target && t > endAt) {
+      target = null;
+      if (score > best) { best = score; try { localStorage.setItem('scopeBest', best); } catch (e) {} }
+    }
+    let match = 0;
+    if (target) {
+      let diff = 0;
+      for (let i = 0; i < 100; i++) diff += Math.abs(shape(sw.value, 2 * Math.PI * +sf.value * i / 10000) * +sa.value - shape(target.type, 2 * Math.PI * target.f * i / 10000) * target.a);
+      match = Math.max(0, Math.round(100 - diff / 100 / target.a * 100));
+      if (sw.value === target.type && +sf.value === target.f && +sa.value === target.a) { score++; newTarget(); }
+      left = Math.ceil((endAt - t) / 1000);
+    }
+    window.scopeTarget = on && target ? { a: target.a, v: u => shape(target.type, 2 * Math.PI * target.f * .01 * u - ph) } : null;
+    if (!on) return;
+    if (target) {
+      sx.strokeStyle = '#ffd25a'; sx.lineWidth = 2; sx.setLineDash([9, 7]); sx.beginPath();
+      for (let x = 0; x <= 640; x += 2) sx.lineTo(x, 256 - shape(target.type, 2 * Math.PI * target.f * x / 64000 - ph) * target.a * 64);
+      sx.stroke(); sx.setLineDash([]);
+    }
+    el('g-msg').textContent = target ? (es ? 'Iguala la señal amarilla.' : 'Match the yellow signal.') : (es ? '¿Puedes sincronizar la señal? Tienes 60 segundos.' : 'Can you lock onto the signal? You have 60 seconds.');
+    el('g-time').textContent = `⏱ ${target ? left : 60} s`;
+    el('g-score').textContent = `${es ? 'Puntos' : 'Score'}: ${score} · ${es ? 'Récord' : 'Best'}: ${best}`;
+    el('g-fill').style.width = match + '%';
+    el('g-go').textContent = target ? (es ? 'Reiniciar' : 'Restart') : (es ? 'Jugar' : 'Play');
+  }
+
+  // --- LAB: JUEGOS ---
+  var game = 'sig';
+  const arcade = el('arcade'), isEs = () => currentLang === 'es';
+  const NAMES = { sig: ['Signal','Señal'], gates: ['Logic gates','Compuertas'], solder: ['Solder','Soldar'], snake: ['Snake','Snake'] };
+  let timer = null, dir, turn;
+  function setGame(g) {
+    game = g; clearInterval(timer); arcade.innerHTML = '';
+    el('sys-scope').classList.toggle('other', g !== 'sig');
+    el('g-tabs').replaceChildren(...Object.keys(NAMES).map(k => { const b = document.createElement('button'); b.textContent = NAMES[k][+isEs()]; b.className = k === g ? 'sel' : ''; b.onclick = () => setGame(k); return b; }));
+    if (g === 'gates') gates(); if (g === 'solder') solder(); if (g === 'snake') snake();
+  }
+  el('nav-scope').addEventListener('click', () => setGame(game));
+  const col = on => on ? '#00ff41' : '#2f4a2f';
+  const nextBtn = (show, fn) => { if (!show) return; const b = document.createElement('button'); b.textContent = isEs() ? 'Siguiente nivel' : 'Next level'; b.onclick = fn; arcade.append(b); };
+
+  // Compuertas: cada compuerta es [tipo, entradas...]
+  const LEVELS = [[2,[['AND',0,1]]], [2,[['NOT',0],['AND',2,1]]], [3,[['XOR',0,1],['NOT',2],['AND',3,4]]], [3,[['OR',0,1],['NOT',1],['XOR',1,2],['AND',3,4],['AND',6,5]]], [4,[['XOR',0,1],['XOR',2,3],['NOT',5],['AND',4,6],['NOT',0],['AND',7,8]]]];
+  const OPS = { AND: v => v[0] & v[1], OR: v => v[0] | v[1], XOR: v => v[0] ^ v[1], NOT: v => 1 - v[0] };
+  let level = 0, sws = [];
+  function gates() {
+    const [n, list] = LEVELS[level]; if (sws.length !== n) sws = Array(n).fill(0);
+    const nodes = sws.map((v, i) => ({ v, d: 0, y: 260 / n * (i + .5) }));
+    list.forEach(([t, ...src]) => { const inp = src.map(i => nodes[i]); nodes.push({ t, inp, v: OPS[t](inp.map(q => q.v)), d: 1 + Math.max(...inp.map(q => q.d)), y: inp.reduce((a, q) => a + q.y, 0) / inp.length + (t === 'NOT' ? 0 : 6) }); });
+    const last = nodes[nodes.length - 1], x = q => 30 + q.d * 300 / last.d;
+    const wire = (a, b, x2, y2) => `<path d="M${x(a)} ${a.y}H${(x(a) + x2) / 2}V${y2}H${x2}" fill="none" stroke="${col(a.v)}" stroke-width="3"/>`;
+    arcade.innerHTML = `<div>${isEs() ? 'Nivel' : 'Level'} ${level + 1}/${LEVELS.length} · ${last.v ? (isEs() ? '¡LED encendido!' : 'LED on!') : (isEs() ? 'Toca los interruptores y enciende el LED' : 'Tap the switches to light the LED')}</div><svg viewBox="0 0 380 270">${nodes.slice(n).map(q => q.inp.map((a, k) => wire(a, q, x(q) - 20, q.y + (q.inp.length > 1 ? k * 14 - 7 : 0))).join('')).join('')}<path d="M${x(last)} ${last.y}H360" stroke="${col(last.v)}" stroke-width="3"/><circle cx="364" cy="${last.y}" r="12" fill="${col(last.v)}"/>${nodes.map((q, i) => i < n ? `<g data-i="${i}"><rect x="6" y="${q.y - 18}" width="44" height="36" rx="5" fill="#0d0208" stroke="${col(q.v)}" stroke-width="2"/><text x="28" y="${q.y + 5}" text-anchor="middle" fill="#00ff41">${q.v}</text></g>` : `<rect x="${x(q) - 20}" y="${q.y - 16}" width="40" height="32" rx="6" fill="#003b00" stroke="${col(q.v)}"/><text x="${x(q)}" y="${q.y + 4}" text-anchor="middle" font-size="11" fill="#00ff41">${q.t}</text>`).join('')}</svg>`;
+    arcade.querySelectorAll('g').forEach(g => g.onclick = () => { sws[g.dataset.i] ^= 1; gates(); });
+    nextBtn(last.v, () => { level = (level + 1) % LEVELS.length; sws = []; gates(); });
+  }
+
+  // Soldar: bits N=1, E=2, S=4, W=8
+  const D = [[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]], rot = m => ((m << 1) | (m >> 3)) & 15, rnd = n => Math.random() * n | 0;
+  let board = null, wins = 0;
+  function newBoard() {
+    const N = wins < 2 ? 4 : 5, a = rnd(N), seen = new Set(), path = [];
+    const walk = (x, y) => { seen.add(x + y * N); path.push([x, y]); if (x === N - 1) return true;
+      for (const [dx, dy] of [...D].sort(() => Math.random() - .5)) { const u = x + dx, v = y + dy; if (u >= 0 && v >= 0 && u < N && v < N && !seen.has(u + v * N) && walk(u, v)) return true; }
+      path.pop(); return false; };
+    walk(0, a);
+    const m = Array.from({ length: N * N }, () => [5, 3][rnd(2)]);
+    path.forEach(([x, y], i) => { const to = q => q ? D.find(d => d[0] === q[0] - x && d[1] === q[1] - y)[2] : 0; m[x + y * N] = (i ? to(path[i - 1]) : 8) | (i < path.length - 1 ? to(path[i + 1]) : 2); });
+    board = { N, a, b: path[path.length - 1][1], m: m.map(v => { for (let k = rnd(4); k--;) v = rot(v); return v; }) };
+  }
+  function solder() {
+    if (!board) newBoard();
+    const { N, a, b, m } = board, lit = new Set(), queue = m[a * N] & 8 ? [a * N] : [];
+    queue.forEach(i => lit.add(i));
+    for (const i of queue) D.forEach(([dx, dy, out, back]) => { const x = i % N + dx, y = (i / N | 0) + dy, j = x + y * N; if (m[i] & out && x >= 0 && y >= 0 && x < N && y < N && m[j] & back && !lit.has(j)) { lit.add(j); queue.push(j); } });
+    const won = lit.has(N - 1 + b * N) && !!(m[N - 1 + b * N] & 2);
+    arcade.innerHTML = `<div>${won ? (isEs() ? '¡Circuito cerrado!' : 'Circuit closed!') : (isEs() ? 'Gira las piezas para llevar corriente al LED' : 'Rotate the pieces to power the LED')}</div><svg viewBox="-30 0 ${N * 60 + 60} ${N * 60}"><path d="M-30 ${a * 60 + 30}H0" stroke="#00ff41" stroke-width="8"/><circle cx="${N * 60 + 15}" cy="${b * 60 + 30}" r="12" fill="${col(won)}"/>${m.map((v, i) => `<g data-i="${i}" transform="translate(${i % N * 60} ${(i / N | 0) * 60})"><rect width="58" height="58" rx="4" fill="#0f160f"/>${D.filter(d => v & d[2]).map(([dx, dy]) => `<path d="M30 30l${dx * 30} ${dy * 30}" stroke="${col(lit.has(i))}" stroke-width="8" stroke-linecap="round"/>`).join('')}</g>`).join('')}</svg>`;
+    if (!won) arcade.querySelectorAll('g').forEach(g => g.onclick = () => { m[g.dataset.i] = rot(m[g.dataset.i]); solder(); });
+    nextBtn(won, () => { wins++; board = null; solder(); });
+  }
+
+  // Snake: flechas en compu, deslizar en teléfono
+  function snake() {
+    arcade.innerHTML = `<div id="sn-hud"></div><canvas width="400" height="400"></canvas><button>${isEs() ? 'Jugar' : 'Play'}</button>`;
+    const cv = arcade.querySelector('canvas'), c = cv.getContext('2d'); let body, food, from;
+    const hud = () => el('sn-hud').textContent = `${isEs() ? 'Puntos' : 'Score'}: ${body.length - 3}`;
+    const paint = () => { c.clearRect(0, 0, 400, 400); c.fillStyle = '#ffd25a'; c.fillRect(food[0] * 20, food[1] * 20, 18, 18); c.fillStyle = '#00ff41'; body.forEach(([x, y]) => c.fillRect(x * 20, y * 20, 18, 18)); hud(); };
+    const place = () => { do food = [rnd(20), rnd(20)]; while (body.some(q => q[0] === food[0] && q[1] === food[1])); };
+    const reset = () => { body = [[5,10],[4,10],[3,10]]; dir = [1,0]; turn = dir; place(); paint(); };
+    turn = null; reset();
+    arcade.querySelector('button').onclick = e => { e.target.blur(); clearInterval(timer); reset(); timer = setInterval(() => {
+      if (slides[currentSlide].id !== 'sys-scope') return;
+      dir = turn; const h = [body[0][0] + dir[0], body[0][1] + dir[1]];
+      if (h[0] < 0 || h[1] < 0 || h[0] > 19 || h[1] > 19 || body.some(q => q[0] === h[0] && q[1] === h[1])) { clearInterval(timer); el('sn-hud').textContent += isEs() ? ' · Fin del juego' : ' · Game over'; return; }
+      body.unshift(h); if (h[0] === food[0] && h[1] === food[1]) place(); else body.pop(); paint();
+    }, 130); };
+    cv.ontouchstart = e => from = e.touches[0];
+    cv.ontouchmove = e => { const dx = e.touches[0].clientX - from.clientX, dy = e.touches[0].clientY - from.clientY; if (Math.hypot(dx, dy) < 24) return; steer(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]); from = e.touches[0]; };
+  }
+  const steer = d => { if (dir && d[0] !== -dir[0] && d[1] !== -dir[1]) turn = d; };
+  window.addEventListener('keydown', e => {
+    const d = { ArrowUp: [0,-1], ArrowDown: [0,1], ArrowLeft: [-1,0], ArrowRight: [1,0] }[e.key];
+    if (d && game === 'snake' && term.hidden && slides[currentSlide].id === 'sys-scope') { e.preventDefault(); e.stopPropagation(); steer(d); }
+  }, true);
 </script>
 </body>
 </html>
