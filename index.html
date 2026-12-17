@@ -1037,7 +1037,7 @@
     nextBtn(won, () => { wins++; board = null; solder(); });
   }
 
-  // Snake: flechas en compu, deslizar en teléfono
+  // Snake clásico: flechas/WASD en compu, deslizar en teléfono
   function snake() {
     arcade.innerHTML = `<div id="sn-hud"></div><canvas width="400" height="400"></canvas><button>${isEs() ? 'Jugar' : 'Play'}</button>`;
     const cv = arcade.querySelector('canvas'), c = cv.getContext('2d'); let body, food, from;
@@ -1057,7 +1057,7 @@
   }
   const steer = d => { if (dir && d[0] !== -dir[0] && d[1] !== -dir[1]) turn = d; };
   window.addEventListener('keydown', e => {
-    const d = { ArrowUp: [0,-1], ArrowDown: [0,1], ArrowLeft: [-1,0], ArrowRight: [1,0] }[e.key];
+    const d = { ArrowUp: [0,-1], ArrowDown: [0,1], ArrowLeft: [-1,0], ArrowRight: [1,0], w: [0,-1], s: [0,1], a: [-1,0], d: [1,0], W: [0,-1], S: [0,1], A: [-1,0], D: [1,0] }[e.key];
     if (d && game === 'snake' && term.hidden && slides[currentSlide].id === 'sys-scope') { e.preventDefault(); e.stopPropagation(); steer(d); }
   }, true);
 </script>
